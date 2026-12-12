@@ -38,7 +38,7 @@ jobs:
           from pathlib import Path
           p = Path('PojavBounceNeon/build.gradle.kts')
           s = p.read_text()
-          s = s.replace('configurations.getByName("jij").apply {', 'configurations.getByName("compileClasspath").dependencies.addAll(jij.dependencies)\n\nconfigurations.getByName("jij").apply {')
+          s = s.replace('configurations.getByName("compileClasspath").dependencies.addAll(jij.dependencies)', 'configurations.getByName("implementation").dependencies.addAll(jij.dependencies)')
           p.write_text(s)
           PYCODE
 
