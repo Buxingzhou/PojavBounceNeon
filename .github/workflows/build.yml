@@ -36,7 +36,7 @@ jobs:
           from pathlib import Path
           p = Path('PojavBounceNeon/build.gradle.kts')
           s = p.read_text()
-          s = s.replace('    minecraft(libs.minecraft)', '    mappings(loom.officialMojangMappings())\n    minecraft(libs.minecraft)', 1)
+          s = s.replace('    mappings(loom.officialMojangMappings())\n', '')
           p.write_text(s)
           PYCODE2
           grep 'fabric-loom =' PojavBounceNeon/gradle/libs.versions.toml
