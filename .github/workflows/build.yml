@@ -34,6 +34,13 @@ jobs:
           s = s.replace('id = "fabric-loom"', 'id = "net.fabricmc.fabric-loom"')
           p.write_text(s)
           PYCODE
+          python3 - <<'PYCODE'
+          from pathlib import Path
+          p = Path('PojavBounceNeon/build.gradle.kts')
+          s = p.read_text()
+          s = s.replace('val jij = configurations.create("jij")\njij.excludeProvidedLibs()', 'val jij = configurations.create("jij")\njij.excludeProvidedLibs()\nconfigurations.compileClasspath.get().extendsFrom(jij)')
+          p.write_text(s)
+          PYCODE
 
       - name: Build
         working-directory: PojavBounceNeon
