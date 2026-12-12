@@ -1,0 +1,54 @@
+name: Build PojavBounceNeon JAR
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK 25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '25'
+
+      - name: Extract project
+        run: |
+          rm -rf PojavBounceNeon
+          unzip -q PojavBounceNeon.zip
+          chmod +x PojavBounceNeon/gradlew
+
+      - name: Build
+        working-directory: PojavBounceNeon
+        run: ./gradlew build -x test -x detekt --no-daemon
+
+      - name: Locate JAR
+        id: jar
+        run: |
+          jar_path=$(find PojavBounceNeon/build/libs -maxdepth 1 -type f -name '*.jar' ! -name '*sources*' ! -name '*javadoc*' | head -n 1)
+          test -n "$jar_path"
+          cp "$jar_path" "PojavBounceNeon-$(sed -n 's/^mod_version=//p' PojavBounceNeon/gradle.properties).jar"
+          echo "path=PojavBounceNeon-$(sed -n 's/^mod_version=//p' PojavBounceNeon/gradle.properties).jar" >> "$GITHUB_OUTPUT"
+
+      - name: Upload JAR
+        uses: actions/upload-artifact@v4
+        with:
+          name: PojavBounceNeon-JAR
+          path: ${{ steps.jar.outputs.path }}
+
+      - name: Commit JAR
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add "${{ steps.jar.outputs.path }}"
+          if ! git diff --cached --quiet; then
+            git commit -m "Build PojavBounceNeon JAR"
+            git push
+          fi
