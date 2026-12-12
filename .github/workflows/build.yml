@@ -25,6 +25,7 @@ jobs:
           unzip -q PojavBounceNeon.zip
           chmod +x PojavBounceNeon/gradlew
           sed -i '/^loom\.mappings=/d' PojavBounceNeon/gradle.properties
+          sed -i 's/fabric-loom = "[^"]*"/fabric-loom = "1.19-SNAPSHOT"/' PojavBounceNeon/gradle/libs.versions.toml
 
       - name: Build
         working-directory: PojavBounceNeon
