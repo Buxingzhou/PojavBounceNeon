@@ -36,7 +36,7 @@ jobs:
 
       - name: Build
         working-directory: PojavBounceNeon
-        run: ./gradlew build -x test -x detekt --no-daemon
+        run: ./gradlew build -x test -x detekt --no-daemon --stacktrace
 
       - name: Locate JAR
         id: jar
