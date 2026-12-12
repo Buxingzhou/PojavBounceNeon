@@ -32,6 +32,16 @@ jobs:
           s = s.replace('fabric-loom = "1.19.7"', 'fabric-loom = "1.19-SNAPSHOT"')
           p.write_text(s)
           PYCODE
+          python3 - <<'PYCODE2'
+          from pathlib import Path
+          p = Path('PojavBounceNeon/build.gradle.kts')
+          s = p.read_text()
+          s = s.replace('    minecraft(libs.minecraft)
+', '    mappings(loom.officialMojangMappings())
+    minecraft(libs.minecraft)
+', 1)
+          p.write_text(s)
+          PYCODE2
           grep 'fabric-loom =' PojavBounceNeon/gradle/libs.versions.toml
 
       - name: Build
