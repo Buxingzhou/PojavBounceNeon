@@ -24,6 +24,7 @@ jobs:
           rm -rf PojavBounceNeon
           unzip -q PojavBounceNeon.zip
           chmod +x PojavBounceNeon/gradlew
+          sed -i '/^loom\.mappings=/d' PojavBounceNeon/gradle.properties
 
       - name: Build
         working-directory: PojavBounceNeon
