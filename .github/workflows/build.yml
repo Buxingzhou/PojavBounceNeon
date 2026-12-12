@@ -24,12 +24,13 @@ jobs:
           rm -rf PojavBounceNeon
           unzip -q PojavBounceNeon.zip
           chmod +x PojavBounceNeon/gradlew
+          sed -i 's#gradle-9.8.0-bin.zip#gradle-9.9.0-bin.zip#' PojavBounceNeon/gradle/wrapper/gradle-wrapper.properties
           sed -i '/^loom\.mappings=/d' PojavBounceNeon/gradle.properties
           python3 - <<'PYCODE'
           from pathlib import Path
           p = Path('PojavBounceNeon/gradle/libs.versions.toml')
           s = p.read_text()
-          s = s.replace('fabric-loom = "1.19.7"', 'fabric-loom = "1.19-SNAPSHOT"')
+          s = s.replace('fabric-loom = "1.19.7"', 'fabric-loom = "1.20-SNAPSHOT"')
           p.write_text(s)
           PYCODE
           python3 - <<'PYCODE2'
